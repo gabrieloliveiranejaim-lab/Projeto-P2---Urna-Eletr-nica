@@ -70,14 +70,16 @@ public class Urna {
         votos.add(new Voto(proximoIdVoto++, tipo, candidato));
     }
 
-    private void verificarAberta() throws UrnaEncerradaException {
+    // Lança UrnaEncerradaException se a urna já foi encerrada (RN2.3).
+    public void verificarAberta() throws UrnaEncerradaException {
         if (encerrada) {
             throw new UrnaEncerradaException(
                     "A urna " + id + " (seção " + secao + ") está encerrada.");
         }
     }
 
-    private Candidato buscarPorNumero(int numero) {
+    // Devolve o candidato com esse número nesta urna, ou null se não existir.
+    public Candidato buscarPorNumero(int numero) {
         for (Candidato c : candidatos) {
             if (c.getNumero() == numero) {
                 return c;
@@ -106,6 +108,41 @@ public class Urna {
             }
         }
         return resultado;
+    }
+
+    // RF2.7 (extra): quem venceu. Devolve mais de um candidato quando há empate
+    // e uma lista vazia se ninguém recebeu voto válido. Só funciona com a urna encerrada.
+    public List<Candidato> vencedores() {
+        Map<Candidato, Integer> resultado = contabilizarVotos();
+        int maior = 0;
+        for (int votosDoCandidato : resultado.values()) {
+            if (votosDoCandidato > maior) {
+                maior = votosDoCandidato;
+            }
+        }
+        List<Candidato> lista = new ArrayList<>();
+        if (maior == 0) {
+            return lista;
+        }
+        for (Map.Entry<Candidato, Integer> linha : resultado.entrySet()) {
+            if (linha.getValue() == maior) {
+                lista.add(linha.getKey());
+            }
+        }
+        return lista;
+    }
+
+    // RF2.7 (extra): porcentagem dos votos do candidato sobre o total geral da urna.
+    public double percentualDe(Candidato candidato) {
+        int total = votos.size();
+        if (total == 0) {
+            return 0.0;
+        }
+        Integer votosDoCandidato = contabilizarVotos().get(candidato);
+        if (votosDoCandidato == null) {
+            return 0.0;
+        }
+        return votosDoCandidato * 100.0 / total;
     }
 
     public int contarBrancos() {
