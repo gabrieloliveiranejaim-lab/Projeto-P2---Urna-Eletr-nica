@@ -5,7 +5,9 @@ Simulação de uma eleição em Java, com **telas (Swing)**, **banco de dados SQ
 cada pessoa só pode votar uma vez, e o **voto é secreto**: depois de votar, ninguém
 consegue saber em quem a pessoa votou.
 
-**Integrantes:** [SEU NOME]
+**Integrantes:** Gabriel Oliveira Nejaim  Pedro Gabriel Ferreira de Souza Victor Vinicius Andrade Santana 
+
+
 
 ## Telas
 
@@ -19,7 +21,7 @@ consegue saber em quem a pessoa votou.
 
 Os erros aparecem em caixas de mensagem e o programa continua funcionando.
 
-> Dica: coloque aqui os prints das telas (por exemplo, numa pasta `docs/`).
+
 
 ## Como rodar
 
